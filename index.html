@@ -181,15 +181,15 @@
         <div class="tickers">
           <div class="ticker" data-symbol="BTCUSDT" data-coin="BTC">
             <div class="ticker-top"><span class="sym">BTC</span><span class="pair">Bitcoin · USDT</span><span class="price num" data-price>···</span></div>
-            <div class="ticker-bot"><span class="chg" data-chg>—</span><svg class="spark" viewBox="0 0 132 36" preserveAspectRatio="none" aria-hidden="true"><polyline data-spark points=""/></svg></div>
+            <div class="ticker-bot"><span class="chg" data-chg>-</span><svg class="spark" viewBox="0 0 132 36" preserveAspectRatio="none" aria-hidden="true"><polyline data-spark points=""/></svg></div>
           </div>
           <div class="ticker" data-symbol="ETHUSDT" data-coin="ETH">
             <div class="ticker-top"><span class="sym">ETH</span><span class="pair">Ethereum · USDT</span><span class="price num" data-price>···</span></div>
-            <div class="ticker-bot"><span class="chg" data-chg>—</span><svg class="spark" viewBox="0 0 132 36" preserveAspectRatio="none" aria-hidden="true"><polyline data-spark points=""/></svg></div>
+            <div class="ticker-bot"><span class="chg" data-chg>-</span><svg class="spark" viewBox="0 0 132 36" preserveAspectRatio="none" aria-hidden="true"><polyline data-spark points=""/></svg></div>
           </div>
           <div class="ticker" data-symbol="SOLUSDT" data-coin="SOL">
             <div class="ticker-top"><span class="sym">SOL</span><span class="pair">Solana · USDT</span><span class="price num" data-price>···</span></div>
-            <div class="ticker-bot"><span class="chg" data-chg>—</span><svg class="spark" viewBox="0 0 132 36" preserveAspectRatio="none" aria-hidden="true"><polyline data-spark points=""/></svg></div>
+            <div class="ticker-bot"><span class="chg" data-chg>-</span><svg class="spark" viewBox="0 0 132 36" preserveAspectRatio="none" aria-hidden="true"><polyline data-spark points=""/></svg></div>
           </div>
         </div>
         <p class="body-m onvar" style="margin:12px 2px 0" id="liveFoot">This is the same public data the extension uses. In CryptoTracker you can follow any Solana token by mint, Robinhood cryptos and stocks.</p>
@@ -341,7 +341,7 @@
     var chgEl = card.querySelector('[data-chg]');
     var up = chgPct == null ? null : Number(chgPct) >= 0;
     chgEl.className = 'chg' + (up === null ? '' : (up ? ' up' : ' down'));
-    chgEl.textContent = chgPct == null ? '—' : ((up ? '▲ ' : '▼ ') + Math.abs(Number(chgPct)).toFixed(2) + '%');
+    chgEl.textContent = chgPct == null ? '-' : ((up ? '▲ ' : '▼ ') + Math.abs(Number(chgPct)).toFixed(2) + '%');
     var line = card.querySelector('[data-spark]');
     if (closes && closes.length > 1) {
       line.setAttribute('points', sparkPoints(closes));
