@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CryptoTracker — Solana, Robinhood & Stocks</title>
+<title>CryptoTracker — Solana, Robinhood &amp; Stocks</title>
 <meta name="description" content="Live prices and mini-charts for Solana tokens, Robinhood cryptos and stocks. Popup, sidebar, alerts and portfolio.">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFF8F2">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#171310">
@@ -11,16 +11,39 @@
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <style>
-  :root{--md-primary:#8F5000;--md-on-primary:#FFFFFF;--md-primary-container:#FFDCBE;--md-on-primary-container:#2B1700;--md-secondary-container:#F5E0C8;--md-on-secondary-container:#2A1A05;--md-tertiary-container:#D9E7C6;--md-on-tertiary-container:#17260A;--md-surface:#FFF8F2;--md-surface-container:#F6EDE3;--md-surface-container-high:#EFE3D4;--md-on-surface:#201A15;--md-on-surface-variant:#52443A;--md-outline:#7D766C;--md-outline-variant:#D8CFC4}
-  @media (prefers-color-scheme: dark){:root{--md-primary:#FFB961;--md-on-primary:#4A2B00;--md-primary-container:#6B3E00;--md-on-primary-container:#FFDCBE;--md-secondary-container:#574433;--md-on-secondary-container:#F5E0C8;--md-tertiary-container:#3F5226;--md-on-tertiary-container:#D9E7C6;--md-surface:#171310;--md-surface-container:#241E19;--md-surface-container-high:#2F2822;--md-on-surface:#EDE1D8;--md-on-surface-variant:#D8CFC4;--md-outline:#9E9186;--md-outline-variant:#52443A}}
+  :root{
+    --md-primary:#8F5000; --md-on-primary:#FFFFFF;
+    --md-primary-container:#FFDCBE; --md-on-primary-container:#2B1700;
+    --md-secondary-container:#F5E0C8; --md-on-secondary-container:#2A1A05;
+    --md-tertiary-container:#D9E7C6; --md-on-tertiary-container:#17260A;
+    --md-surface:#FFF8F2; --md-surface-container:#F6EDE3; --md-surface-container-high:#EFE3D4;
+    --md-on-surface:#201A15; --md-on-surface-variant:#52443A;
+    --md-outline:#7D766C; --md-outline-variant:#D8CFC4;
+    --md-error-container:#FFDAD6; --md-on-error-container:#410002;
+    --up:#1B7A35; --down:#C81E3A;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --md-primary:#FFB961; --md-on-primary:#4A2B00;
+      --md-primary-container:#6B3E00; --md-on-primary-container:#FFDCBE;
+      --md-secondary-container:#574433; --md-on-secondary-container:#F5E0C8;
+      --md-tertiary-container:#3F5226; --md-on-tertiary-container:#D9E7C6;
+      --md-surface:#171310; --md-surface-container:#241E19; --md-surface-container-high:#2F2822;
+      --md-on-surface:#EDE1D8; --md-on-surface-variant:#D8CFC4;
+      --md-outline:#9E9186; --md-outline-variant:#52443A;
+      --md-error-container:#8C1D18; --md-on-error-container:#FFDAD6;
+      --up:#7BD9A8; --down:#FFB0C1;
+    }
+  }
   *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
   body{margin:0;background:var(--md-surface);color:var(--md-on-surface);
     font-family:Roboto,"Segoe UI",system-ui,-apple-system,sans-serif;
-    font-size:16px;line-height:24px;font-weight:400;letter-spacing:.15px}
+    font-size:16px;line-height:24px;letter-spacing:.15px}
   .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
   a{color:var(--md-primary)}
-  /* M3 type scale */
-  .display{font-size:clamp(40px,6vw,57px);line-height:1.12;font-weight:400;letter-spacing:-.25px;margin:0}
+  .display{font-size:clamp(38px,5.2vw,56px);line-height:1.12;font-weight:400;letter-spacing:-.25px;margin:0}
   .headline-m{font-size:28px;line-height:36px;font-weight:400;margin:0}
   .headline-s{font-size:24px;line-height:32px;font-weight:400;margin:0}
   .title-l{font-size:22px;line-height:28px;font-weight:400;margin:0}
@@ -28,45 +51,56 @@
   .body-l{font-size:16px;line-height:24px;letter-spacing:.5px}
   .body-m{font-size:14px;line-height:20px;letter-spacing:.25px}
   .label-l{font-size:14px;line-height:20px;font-weight:500;letter-spacing:.1px}
+  .label-s{font-size:11px;line-height:16px;font-weight:500;letter-spacing:.5px;text-transform:uppercase}
   .onvar{color:var(--md-on-surface-variant)}
-  /* App bar */
+  .num{font-variant-numeric:tabular-nums}
   header.topbar{position:sticky;top:0;z-index:10;background:var(--md-surface);border-bottom:1px solid var(--md-outline-variant)}
-  .topbar-in{display:flex;align-items:center;gap:12px;height:64px}
+  .topbar-in{display:flex;align-items:center;gap:12px;min-height:64px;padding-top:8px;padding-bottom:8px}
   .topbar-in img{width:36px;height:36px;border-radius:10px}
-  .topbar nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+  .topbar nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap;align-items:center}
   .topbar nav a{color:var(--md-on-surface-variant);text-decoration:none;padding:8px 12px;border-radius:9999px}
   .topbar nav a:hover{background:var(--md-surface-container-high);color:var(--md-on-surface)}
-  /* Buttons (M3) */
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 24px;border-radius:9999px;
-    font-size:14px;line-height:20px;font-weight:500;letter-spacing:.1px;text-decoration:none;white-space:nowrap}
+    font-size:14px;line-height:20px;font-weight:500;letter-spacing:.1px;text-decoration:none;white-space:nowrap;border:0;cursor:pointer;font-family:inherit}
   .btn.filled{background:var(--md-primary);color:var(--md-on-primary)}
   .btn.filled:hover{box-shadow:0 1px 2px rgba(0,0,0,.18),0 2px 6px rgba(0,0,0,.12)}
   .btn.tonal{background:var(--md-secondary-container);color:var(--md-on-secondary-container)}
-  .btn.outlined{background:transparent;color:var(--md-primary);border:1px solid var(--md-outline)}
   .btn.on-tonal-outlined{background:transparent;color:var(--md-on-primary-container);border:1px solid var(--md-on-primary-container)}
   .btn-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-  /* Chips */
-  .chips{display:flex;gap:8px;flex-wrap:wrap}
-  .chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid var(--md-outline-variant);
+  .chip{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:4px 12px;border:1px solid var(--md-outline-variant);
     border-radius:8px;font-size:14px;line-height:20px;font-weight:500;letter-spacing:.1px;color:var(--md-on-surface-variant)}
-  .chip svg{width:18px;height:18px;stroke:var(--md-primary);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-  /* Hero: tonal container, left aligned */
+  .chip svg{width:18px;height:18px;stroke:var(--md-primary);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
   .hero{margin-top:32px}
   .hero-box{background:var(--md-surface-container);border-radius:28px;padding:48px 40px;
-    display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
-  @media (max-width:900px){.hero-box{grid-template-columns:1fr;padding:32px 24px}}
-  .hero-box .eyebrow{color:var(--md-primary)}
+    display:grid;grid-template-columns:1.02fr .98fr;gap:48px;align-items:start}
+  @media (max-width:920px){.hero-box{grid-template-columns:1fr;padding:32px 24px}}
+  .hero-box .eyebrow-row{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+  .hero-box .eyebrow-row .chip{background:var(--md-surface)}
   .hero-box .tag{margin:16px 0 0;max-width:34rem}
   .hero-box .btn-row{margin-top:28px}
-  .hero-box .chips{margin-top:24px}
-  .hero-shot{margin:0}
-  .hero-shot img{width:100%;height:auto;display:block;border-radius:20px;border:1px solid var(--md-outline-variant);
-    box-shadow:0 1px 2px rgba(0,0,0,.14),0 8px 24px rgba(0,0,0,.10)}
-  /* Sections */
-  section{padding:80px 0 0}
+  .hero-box .chips{margin-top:28px}
+  /* Live ticker cards */
+  .tickers{display:grid;gap:12px}
+  .ticker{background:var(--md-surface);border:1px solid var(--md-outline-variant);border-radius:16px;padding:16px 20px}
+  .ticker-top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .ticker .sym{font-weight:700;font-size:18px;letter-spacing:.2px}
+  .ticker .pair{color:var(--md-on-surface-variant);font-size:13px}
+  .ticker .price{margin-left:auto;font-size:22px;font-weight:500}
+  .ticker-bot{display:flex;align-items:flex-end;gap:12px;margin-top:8px}
+  .chg{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px;border-radius:9999px;font-size:13px;font-weight:500}
+  .chg.up{background:var(--md-tertiary-container);color:var(--md-on-tertiary-container)}
+  .chg.down{background:var(--md-error-container);color:var(--md-on-error-container)}
+  .spark{margin-left:auto;width:132px;height:36px}
+  .spark polyline{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .spark .up{stroke:var(--up)} .spark .down{stroke:var(--down)}
+  .live-note{display:flex;align-items:center;gap:8px}
+  .dot{width:8px;height:8px;border-radius:9999px;background:var(--md-primary);display:inline-block}
+  @media (prefers-reduced-motion: no-preference){ .dot{animation:pulse 2s infinite} }
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  section{padding:88px 0 0}
   .section-head{max-width:44rem;margin-bottom:36px}
   .section-head .body-l{margin:12px 0 0}
-  /* Cards: outlined, medium shape */
   .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
   @media (max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}}
   @media (max-width:640px){.cards{grid-template-columns:1fr}}
@@ -76,18 +110,14 @@
   .card .ico svg{width:22px;height:22px;stroke:var(--md-on-secondary-container);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
   .card h3{margin:2px 0 6px}
   .card p{margin:0}
-  /* Screenshots */
-  .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
-  .shot{margin:0}
+  .shot{margin:0;max-width:880px}
   .shot img{width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--md-outline-variant)}
-  .shot figcaption{margin-top:10px;text-align:left}
-  /* AllTab promo */
+  .shot figcaption{margin-top:10px}
   .promo{background:var(--md-primary-container);color:var(--md-on-primary-container);border-radius:28px;padding:44px 40px}
   @media (max-width:640px){.promo{padding:32px 24px}}
   .promo .body-l{max-width:38rem;margin:12px 0 0}
   .promo .btn-row{margin-top:24px}
   .promo .filled{background:var(--md-primary);color:var(--md-on-primary)}
-  /* Footer */
   footer{margin-top:96px;background:var(--md-surface-container);border-top:1px solid var(--md-outline-variant)}
   .foot-in{padding:32px 0 40px}
   .foot-links{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
@@ -103,8 +133,8 @@
     <img src="assets/favicon-32.png" alt="" width="36" height="36">
     <span class="title-m">CryptoTracker</span>
     <nav>
+      <a class="label-l" href="#live">Live prices</a>
       <a class="label-l" href="#features">Features</a>
-      <a class="label-l" href="#screenshots">Screenshots</a>
       <a class="label-l" href="#privacy">Privacy</a>
       <a class="label-l" href="#support">Support</a>
     </nav>
@@ -116,67 +146,88 @@
   <div class="hero">
     <div class="hero-box">
       <div>
-        <p class="eyebrow label-l">Solana · Robinhood · Stocks</p>
-        <h1 class="display">CryptoTracker</h1>
-        <p class="tag body-l onvar">Live prices and mini-charts for Solana tokens, Robinhood cryptos and stocks — in your popup, sidebar and dashboards.</p>
+        <div class="eyebrow-row">
+          <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6M12 20V5M19 20v-9M3 20h18"/></svg>Solana · Robinhood · Stocks</span>
+        </div>
+        <h1 class="display">Every price you care about, one click away.</h1>
+        <p class="tag body-l onvar">Live prices and mini-charts for Solana tokens, Robinhood cryptos and stocks — in a popup, a sidebar and full-screen dashboards. With alerts and a real portfolio.</p>
         <div class="btn-row">
-          <a class="btn filled" href="#screenshots">See it in action</a>
+          <a class="btn filled" href="#screenshots">See the dashboard</a>
           <a class="btn tonal" href="#features">Explore features</a>
         </div>
-        <div class="chips"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Live prices</span><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Price alerts</span><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Portfolio</span><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No accounts</span></div>
+        <div class="chips">
+          <span class="chip"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No accounts</span>
+          <span class="chip"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No keys</span>
+          <span class="chip"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Alerts &amp; portfolio</span>
+        </div>
       </div>
-      <figure class="hero-shot">
-        <img src="assets/01-dashboard-en.png" alt="CryptoTracker dashboard with live prices and charts" width="1280" height="800">
-      </figure>
+      <div id="live">
+        <p class="label-s onvar live-note" style="margin:0 0 12px"><span class="dot" aria-hidden="true"></span><span id="liveLabel">Live from Binance · updates every minute</span></p>
+        <div class="tickers">
+          <div class="ticker" data-symbol="BTCUSDT" data-coin="BTC">
+            <div class="ticker-top"><span class="sym">BTC</span><span class="pair">Bitcoin · USDT</span><span class="price num" data-price>···</span></div>
+            <div class="ticker-bot"><span class="chg" data-chg>—</span><svg class="spark" viewBox="0 0 132 36" preserveAspectRatio="none" aria-hidden="true"><polyline data-spark points=""/></svg></div>
+          </div>
+          <div class="ticker" data-symbol="ETHUSDT" data-coin="ETH">
+            <div class="ticker-top"><span class="sym">ETH</span><span class="pair">Ethereum · USDT</span><span class="price num" data-price>···</span></div>
+            <div class="ticker-bot"><span class="chg" data-chg>—</span><svg class="spark" viewBox="0 0 132 36" preserveAspectRatio="none" aria-hidden="true"><polyline data-spark points=""/></svg></div>
+          </div>
+          <div class="ticker" data-symbol="SOLUSDT" data-coin="SOL">
+            <div class="ticker-top"><span class="sym">SOL</span><span class="pair">Solana · USDT</span><span class="price num" data-price>···</span></div>
+            <div class="ticker-bot"><span class="chg" data-chg>—</span><svg class="spark" viewBox="0 0 132 36" preserveAspectRatio="none" aria-hidden="true"><polyline data-spark points=""/></svg></div>
+          </div>
+        </div>
+        <p class="body-m onvar" style="margin:12px 2px 0" id="liveFoot">This is the same public data the extension uses. In CryptoTracker you can follow any Solana token by mint, Robinhood cryptos and stocks.</p>
+      </div>
     </div>
   </div>
 
   <section id="features">
     <div class="section-head">
-      <h2 class="headline-m">Your whole portfolio, one click away</h2>
-      <p class="body-l onvar">Prices, charts, alerts and portfolio for Solana tokens, Robinhood cryptos and stocks — without leaving the page you are on.</p>
+      <h2 class="headline-m">Built for people who watch markets</h2>
+      <p class="body-l onvar">Fast, local and complete: your data never leaves your device.</p>
     </div>
     <div class="cards">
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6M12 20V5M19 20v-9M3 20h18"/></svg></div>
         <div>
-          <h3>Any token, crypto or stock</h3>
-          <p>Any Solana token by mint (Jupiter + DexScreener), Robinhood cryptos (Binance/Coinbase) and stocks (Yahoo), with live prices and mini-charts.</p>
+          <h3 class="title-m">Any token, crypto or stock</h3>
+          <p class="body-m onvar">Any Solana token by mint (Jupiter + DexScreener), Robinhood cryptos (Binance/Coinbase) and stocks (Yahoo), with live prices and mini-charts.</p>
         </div>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></div>
         <div>
-          <h3>Popup, sidebar & dashboards</h3>
-          <p>A 760px popup, a side panel and full-screen dashboards with TradingView and DexScreener charts.</p>
+          <h3 class="title-m">Popup, sidebar &amp; dashboards</h3>
+          <p class="body-m onvar">A 760px popup, a side panel and full-screen dashboards with TradingView and DexScreener charts.</p>
         </div>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 1112 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 004 0"/></svg></div>
         <div>
-          <h3>Price alerts</h3>
-          <p>Price and percentage alerts — one-off or recurring — with system notifications.</p>
+          <h3 class="title-m">Price alerts</h3>
+          <p class="body-m onvar">Price and percentage alerts — one-off or recurring — with system notifications.</p>
         </div>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1.2"/></svg></div>
         <div>
-          <h3>Portfolio & P&L</h3>
-          <p>Positions with profit/loss, FIFO realized gains and a calendar. CSV import (Binance, Coinbase, Kraken, Bybit, OKX) and export.</p>
+          <h3 class="title-m">Portfolio &amp; P&amp;L</h3>
+          <p class="body-m onvar">Positions with profit/loss, FIFO realized gains and a calendar. CSV import (Binance, Coinbase, Kraken, Bybit, OKX) and export.</p>
         </div>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></svg></div>
         <div>
-          <h3>Read-only wallet watchlist</h3>
-          <p>Watch any Solana wallet balance read-only via public RPC: balance, network fees and recent history. No keys, ever.</p>
+          <h3 class="title-m">Read-only wallet watchlist</h3>
+          <p class="body-m onvar">Watch any Solana wallet balance read-only via public RPC: balance, network fees and recent history. No keys, ever.</p>
         </div>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg></div>
         <div>
-          <h3>Market mood & themes</h3>
-          <p>Fear & greed, Solana network fees and the Polymarket BTC prediction — with 12 themes and English/Spanish.</p>
+          <h3 class="title-m">Market mood &amp; themes</h3>
+          <p class="body-m onvar">Fear &amp; greed, Solana network fees and the Polymarket BTC prediction — with 12 themes and English/Spanish.</p>
         </div>
       </div>
     </div>
@@ -187,25 +238,23 @@
       <h2 class="headline-m">Screenshots</h2>
       <p class="body-l onvar">The live dashboard in English.</p>
     </div>
-    <div class="shots">
-      <figure class="shot">
-        <img src="assets/01-dashboard-en.png" alt="CryptoTracker dashboard with live prices and charts" width="1280" height="800" loading="lazy">
-        <figcaption>Dashboard — prices, mini-charts and market mood</figcaption>
-      </figure>
-    </div>
+    <figure class="shot">
+      <img src="assets/01-dashboard-en.png" alt="CryptoTracker dashboard with live prices, mini-charts and market mood" width="1280" height="800" loading="lazy">
+      <figcaption class="label-l onvar">Dashboard — tokens, Robinhood cryptos, stocks and market mood</figcaption>
+    </figure>
   </section>
 
   <section id="privacy">
     <div class="section-head" style="margin-bottom:16px">
       <h2 class="headline-m">Privacy</h2>
     </div>
-    <p class="body-l onvar" style="max-width:44rem">CryptoTracker stores your watchlist, portfolio and alerts only on your device. Wallets are read-only: no private keys are ever requested or stored. Read the full <a href="https://alltabteam.github.io/extensions-privacy/#cryptotracker">privacy policy</a>.</p>
+    <p class="body-l onvar" style="max-width:44rem">CryptoTracker stores your watchlist, portfolio and alerts only on your device. Wallets are read-only: no private keys are ever requested or stored, and prices come from public APIs queried directly by your browser. Read the full <a href="https://alltabteam.github.io/extensions-privacy/#cryptotracker">privacy policy</a>.</p>
   </section>
 
   <section>
     <div class="promo">
       <h2 class="headline-s">More from AllTab</h2>
-      <p class="body-l"><strong>AllTab</strong> is the all-in-one tab and session manager for Chrome: organize your tabs, save sessions and restore them whenever you need. Made by the same team.</p>
+      <p class="body-l">AllTab is the all-in-one tab and session manager for Chrome: organize your tabs, save sessions and restore them whenever you need. Made by the same team.</p>
       <div class="btn-row">
         <a class="btn filled" href="https://alltab.pages.dev/">Visit the AllTab website</a>
         <a class="btn on-tonal-outlined" href="https://chromewebstore.google.com/detail/ipgjkljonmehebcgcbinidmlcioabdog">AllTab on the Chrome Web Store</a>
@@ -223,9 +272,82 @@
       <a class="label-l" href="https://github.com/alltabteam/cryptotracker">Source repository</a>
       <a class="label-l" href="https://alltab.pages.dev/">AllTab</a>
     </div>
-    <p class="body-m onvar">CryptoTracker by AllTab · This page loads no trackers and no third-party resources.</p>
+    <p class="body-m onvar">CryptoTracker by AllTab · Prices shown on this page come from Binance/Coinbase public APIs, fetched directly by your browser. This page loads no trackers.</p>
   </div>
 </footer>
+
+<script>
+(function () {
+  var fmt = { BTC: 2, ETH: 2, SOL: 2 };
+  function money(v, coin) {
+    var d = fmt[coin] != null ? fmt[coin] : 2;
+    return '$' + Number(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  }
+  function sparkPoints(closes) {
+    var min = Math.min.apply(null, closes), max = Math.max.apply(null, closes), range = (max - min) || 1;
+    return closes.map(function (c, i) {
+      var x = (i / (closes.length - 1)) * 132;
+      var y = 34 - ((c - min) / range) * 32;
+      return x.toFixed(1) + ',' + y.toFixed(1);
+    }).join(' ');
+  }
+  var lastChg = {};
+  function renderRowSym(sym, price, chgPct, closes) {
+    var card = document.querySelector('.ticker[data-symbol="' + sym + '"]');
+    if (!card) return;
+    if (chgPct != null) lastChg[sym] = chgPct; else chgPct = lastChg[sym];
+    var coin = card.getAttribute('data-coin');
+    card.querySelector('[data-price]').textContent = money(price, coin);
+    var chgEl = card.querySelector('[data-chg]');
+    var up = chgPct == null ? null : Number(chgPct) >= 0;
+    chgEl.className = 'chg' + (up === null ? '' : (up ? ' up' : ' down'));
+    chgEl.textContent = chgPct == null ? '—' : ((up ? '▲ ' : '▼ ') + Math.abs(Number(chgPct)).toFixed(2) + '%');
+    var line = card.querySelector('[data-spark]');
+    if (closes && closes.length > 1) {
+      line.setAttribute('points', sparkPoints(closes));
+      line.setAttribute('class', (closes[closes.length - 1] >= closes[0] ? 'up' : 'down'));
+    }
+  }
+  function loadBinance() {
+    var syms = ['BTCUSDT', 'ETHUSDT', 'SOLUSDT'];
+    return fetch('https://api.binance.com/api/v3/ticker/24hr?symbols=' + encodeURIComponent(JSON.stringify(syms)))
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (rows) {
+        rows.forEach(function (row) { renderRowSym(row.symbol, row.lastPrice, row.priceChangePercent, null); });
+        document.getElementById('liveLabel').textContent = 'Live from Binance · updates every minute';
+        syms.forEach(function (sym) {
+          fetch('https://api.binance.com/api/v3/klines?symbol=' + sym + '&interval=1h&limit=24')
+            .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+            .then(function (kl) {
+              var closes = kl.map(function (k) { return Number(k[4]); });
+              var card = document.querySelector('.ticker[data-symbol="' + sym + '"]');
+              var price = card.querySelector('[data-price]').textContent;
+              renderRowSym(sym, price.replace(/[$,]/g, ''), null, closes);
+            }).catch(function () {});
+        });
+      });
+  }
+  function loadCoinbase() {
+    var map = { BTCUSDT: 'BTC', ETHUSDT: 'ETH', SOLUSDT: 'SOL' };
+    document.getElementById('liveLabel').textContent = 'Live from Coinbase · updates every minute';
+    return Promise.all(Object.keys(map).map(function (sym) {
+      return fetch('https://api.coinbase.com/v2/prices/' + map[sym] + '-USD/spot')
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (j) { renderRowSym(sym, j.data.amount, null, null); });
+    }));
+  }
+  function load() {
+    loadBinance().catch(function () {
+      loadCoinbase().catch(function () {
+        document.getElementById('liveLabel').textContent = 'Live prices unavailable right now';
+        document.getElementById('liveFoot').textContent = 'The live feed could not be reached from this browser. In the extension, prices come from several public sources with automatic fallbacks.';
+      });
+    });
+  }
+  load();
+  setInterval(load, 60000);
+})();
+</script>
 
 </body>
 </html>
