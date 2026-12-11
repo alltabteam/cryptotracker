@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CryptoTracker: Solana, Robinhood &amp; Stocks</title>
-<meta name="description" content="CryptoTracker shows live Solana token, Robinhood crypto and stock prices with charts, alerts and portfolio in a popup and sidebar. Private and local.">
+<title data-i18n="meta.title">CryptoTracker: Solana, Robinhood &amp; Stocks</title>
+<meta name="description" data-i18n-meta="meta.description" content="CryptoTracker shows live Solana token, Robinhood crypto and stock prices with charts, alerts and portfolio in a popup and sidebar. Private and local.">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F8FAFD">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0F1319">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
@@ -60,6 +60,12 @@
   .topbar nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap;align-items:center}
   .topbar nav a{color:var(--md-on-surface-variant);text-decoration:none;padding:8px 12px;border-radius:9999px}
   .topbar nav a:hover{background:var(--md-surface-container-high);color:var(--md-on-surface)}
+  .topbar nav a.alltab-labs-link{display:inline-flex;align-items:center;gap:6px}
+  .topbar nav a.alltab-labs-link svg{width:18px;height:18px;flex:0 0 auto}
+  .lang-select{background:var(--md-surface-container);color:var(--md-on-surface-variant);border:1px solid var(--md-outline-variant);border-radius:9999px;padding-block:8px;padding-inline-start:16px;padding-inline-end:36px;font-size:14px;line-height:20px;font-family:inherit;cursor:pointer;max-width:190px;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238A919E' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:14px;background-position:right 14px center}
+  [dir="rtl"] .lang-select{background-position:left 14px center}
+  .lang-select:hover{background:var(--md-surface-container-high);color:var(--md-on-surface)}
+  .lang-select:focus-visible{outline:2px solid var(--md-primary);outline-offset:2px}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 24px;border-radius:9999px;
     font-size:14px;line-height:20px;font-weight:500;letter-spacing:.1px;text-decoration:none;white-space:nowrap;border:0;cursor:pointer;font-family:inherit}
   .btn.filled{background:var(--md-primary);color:var(--md-on-primary)}
@@ -153,7 +159,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AllTab">
 <meta property="og:title" content="CryptoTracker">
-<meta property="og:description" content="CryptoTracker shows live Solana token, Robinhood crypto and stock prices with charts, alerts and portfolio in a popup and sidebar. Private and local.">
+<meta property="og:description" data-i18n-meta="meta.description" content="CryptoTracker shows live Solana token, Robinhood crypto and stock prices with charts, alerts and portfolio in a popup and sidebar. Private and local.">
 <meta property="og:url" content="https://alltabteam.github.io/cryptotracker/">
 <meta property="og:image" content="https://alltabteam.github.io/cryptotracker/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -161,7 +167,7 @@
 <meta property="og:image:alt" content="CryptoTracker: Live prices, one click away">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="CryptoTracker">
-<meta name="twitter:description" content="CryptoTracker shows live Solana token, Robinhood crypto and stock prices with charts, alerts and portfolio in a popup and sidebar. Private and local.">
+<meta name="twitter:description" data-i18n-meta="meta.description" content="CryptoTracker shows live Solana token, Robinhood crypto and stock prices with charts, alerts and portfolio in a popup and sidebar. Private and local.">
 <meta name="twitter:image" content="https://alltabteam.github.io/cryptotracker/assets/og-image.png">
 <meta name="twitter:image:alt" content="CryptoTracker: Live prices, one click away">
 <script type="application/ld+json">
@@ -206,12 +212,28 @@
 <header class="topbar">
   <div class="wrap topbar-in">
     <img src="assets/favicon-32.png" alt="" width="36" height="36">
-    <span class="title-m">CryptoTracker</span>
+    <span class="title-m" data-i18n="brand.cryptotracker">CryptoTracker</span>
     <nav>
-      <a class="label-l" href="#live">Live prices</a>
-      <a class="label-l" href="#features">Features</a>
-      <a class="label-l" href="#privacy">Privacy</a>
-      <a class="label-l" href="#support">Support</a>
+      <a class="label-l" href="#live" data-i18n="nav.live">Live prices</a>
+      <a class="label-l" href="#features" data-i18n="nav.features">Features</a>
+      <a class="label-l" href="#privacy" data-i18n="nav.privacy">Privacy</a>
+      <a class="label-l" href="#support" data-i18n="nav.support">Support</a>
+      <a class="alltab-labs-link" href="https://alltabteam.github.io/alltab-extensions/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg><span data-i18n="nav.alltab_labs">AllTab Labs</span></a>
+      <select id="lang-select" class="lang-select" aria-label="Select language" data-i18n-aria="lang.select_aria">
+        <option value="en">English</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+        <option value="pt">Português</option>
+        <option value="de">Deutsch</option>
+        <option value="zh">中文</option>
+        <option value="ja">日本語</option>
+        <option value="ru">Русский</option>
+        <option value="hi">हिन्दी</option>
+        <option value="ar">العربية</option>
+        <option value="id">Bahasa Indonesia</option>
+        <option value="bn">বাংলা</option>
+        <option value="ur">اردو</option>
+      </select>
     </nav>
   </div>
 </header>
@@ -222,87 +244,87 @@
     <div class="hero-box">
       <div>
         <div class="eyebrow-row">
-          <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6M12 20V5M19 20v-9M3 20h18"/></svg>Solana · Robinhood · Stocks</span>
+          <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6M12 20V5M19 20v-9M3 20h18"/></svg><span data-i18n="hero.chip_networks">Solana · Robinhood · Stocks</span></span>
         </div>
-        <h1 class="display">Every price you care about, one click away.</h1>
-        <p class="tag body-l onvar">Live prices and mini-charts for Solana tokens, Robinhood cryptos and stocks, in a popup, a sidebar and full-screen dashboards. With alerts and a real portfolio.</p>
+        <h1 class="display" data-i18n="hero.h1">Every price you care about, one click away.</h1>
+        <p class="tag body-l onvar" data-i18n="hero.tag">Live prices and mini-charts for Solana tokens, Robinhood cryptos and stocks, in a popup, a sidebar and full-screen dashboards. With alerts and a real portfolio.</p>
         <div class="btn-row">
-          <a class="btn filled" href="#screenshots">See the dashboard</a>
-          <a class="btn tonal" href="#features">Explore features</a>
+          <a class="btn filled" href="#screenshots" data-i18n="hero.cta_dashboard">See the dashboard</a>
+          <a class="btn tonal" href="#features" data-i18n="hero.cta_features">Explore features</a>
         </div>
         <div class="chips">
-          <span class="chip"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No accounts</span>
-          <span class="chip"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No keys</span>
-          <span class="chip"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Alerts &amp; portfolio</span>
+          <span class="chip"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="hero.chip_no_accounts">No accounts</span></span>
+          <span class="chip"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="hero.chip_no_keys">No keys</span></span>
+          <span class="chip"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="hero.chip_alerts_portfolio">Alerts &amp; portfolio</span></span>
         </div>
       </div>
       <div id="live">
-        <p class="label-s onvar live-note" style="margin:0 0 12px"><span class="dot" aria-hidden="true"></span><span id="liveLabel">Live from Binance · updates every minute</span></p>
+        <p class="label-s onvar live-note" style="margin:0 0 12px"><span class="dot" aria-hidden="true"></span><span id="liveLabel" data-i18n="live.label_binance" data-live-state="binance">Live from Binance · updates every minute</span></p>
         <div class="tickers">
           <div class="ticker" data-symbol="BTCUSDT" data-coin="BTC">
-            <div class="ticker-top"><span class="sym">BTC</span><span class="pair">Bitcoin · USDT</span><span class="price num" data-price>···</span></div>
+            <div class="ticker-top"><span class="sym">BTC</span><span class="pair" data-i18n="ticker.btc_pair">Bitcoin · USDT</span><span class="price num" data-price>···</span></div>
             <div class="ticker-bot"><span class="chg" data-chg>-</span><svg class="spark" viewBox="0 0 132 36" preserveAspectRatio="none" aria-hidden="true"><polyline data-spark points=""/></svg></div>
           </div>
           <div class="ticker" data-symbol="ETHUSDT" data-coin="ETH">
-            <div class="ticker-top"><span class="sym">ETH</span><span class="pair">Ethereum · USDT</span><span class="price num" data-price>···</span></div>
+            <div class="ticker-top"><span class="sym">ETH</span><span class="pair" data-i18n="ticker.eth_pair">Ethereum · USDT</span><span class="price num" data-price>···</span></div>
             <div class="ticker-bot"><span class="chg" data-chg>-</span><svg class="spark" viewBox="0 0 132 36" preserveAspectRatio="none" aria-hidden="true"><polyline data-spark points=""/></svg></div>
           </div>
           <div class="ticker" data-symbol="SOLUSDT" data-coin="SOL">
-            <div class="ticker-top"><span class="sym">SOL</span><span class="pair">Solana · USDT</span><span class="price num" data-price>···</span></div>
+            <div class="ticker-top"><span class="sym">SOL</span><span class="pair" data-i18n="ticker.sol_pair">Solana · USDT</span><span class="price num" data-price>···</span></div>
             <div class="ticker-bot"><span class="chg" data-chg>-</span><svg class="spark" viewBox="0 0 132 36" preserveAspectRatio="none" aria-hidden="true"><polyline data-spark points=""/></svg></div>
           </div>
         </div>
-        <p class="body-m onvar" style="margin:12px 2px 0" id="liveFoot">This is the same public data the extension uses. In CryptoTracker you can follow any Solana token by mint, Robinhood cryptos and stocks.</p>
+        <p class="body-m onvar" style="margin:12px 2px 0" id="liveFoot" data-i18n="live.foot" data-live-foot-state="ok">This is the same public data the extension uses. In CryptoTracker you can follow any Solana token by mint, Robinhood cryptos and stocks.</p>
       </div>
     </div>
   </div>
 
   <section id="features">
     <div class="section-head">
-      <h2 class="headline-m">Built for people who watch markets</h2>
-      <p class="body-l onvar">Fast, local and complete: your data never leaves your device.</p>
+      <h2 class="headline-m" data-i18n="features.h2">Built for people who watch markets</h2>
+      <p class="body-l onvar" data-i18n="features.sub">Fast, local and complete: your data never leaves your device.</p>
     </div>
     <div class="cards">
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6M12 20V5M19 20v-9M3 20h18"/></svg></div>
         <div>
-          <h3 class="title-m">Any token, crypto or stock</h3>
-          <p class="body-m onvar">Any Solana token by mint (Jupiter + DexScreener), Robinhood cryptos (Binance/Coinbase) and stocks (Yahoo), with live prices and mini-charts.</p>
+          <h3 class="title-m" data-i18n="card1.h">Any token, crypto or stock</h3>
+          <p class="body-m onvar" data-i18n="card1.p">Any Solana token by mint (Jupiter + DexScreener), Robinhood cryptos (Binance/Coinbase) and stocks (Yahoo), with live prices and mini-charts.</p>
         </div>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></div>
         <div>
-          <h3 class="title-m">Popup, sidebar &amp; dashboards</h3>
-          <p class="body-m onvar">A 760px popup, a side panel and full-screen dashboards with TradingView and DexScreener charts.</p>
+          <h3 class="title-m" data-i18n="card2.h">Popup, sidebar &amp; dashboards</h3>
+          <p class="body-m onvar" data-i18n="card2.p">A 760px popup, a side panel and full-screen dashboards with TradingView and DexScreener charts.</p>
         </div>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 1112 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 004 0"/></svg></div>
         <div>
-          <h3 class="title-m">Price alerts</h3>
-          <p class="body-m onvar">Price and percentage alerts, one-off or recurring, with system notifications.</p>
+          <h3 class="title-m" data-i18n="card3.h">Price alerts</h3>
+          <p class="body-m onvar" data-i18n="card3.p">Price and percentage alerts, one-off or recurring, with system notifications.</p>
         </div>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1.2"/></svg></div>
         <div>
-          <h3 class="title-m">Portfolio &amp; P&amp;L</h3>
-          <p class="body-m onvar">Positions with profit/loss, FIFO realized gains and a calendar. CSV import (Binance, Coinbase, Kraken, Bybit, OKX) and export.</p>
+          <h3 class="title-m" data-i18n="card4.h">Portfolio &amp; P&amp;L</h3>
+          <p class="body-m onvar" data-i18n="card4.p">Positions with profit/loss, FIFO realized gains and a calendar. CSV import (Binance, Coinbase, Kraken, Bybit, OKX) and export.</p>
         </div>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></svg></div>
         <div>
-          <h3 class="title-m">Read-only wallet watchlist</h3>
-          <p class="body-m onvar">Watch any Solana wallet balance read-only via public RPC: balance, network fees and recent history. No keys, ever.</p>
+          <h3 class="title-m" data-i18n="card5.h">Read-only wallet watchlist</h3>
+          <p class="body-m onvar" data-i18n="card5.p">Watch any Solana wallet balance read-only via public RPC: balance, network fees and recent history. No keys, ever.</p>
         </div>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg></div>
         <div>
-          <h3 class="title-m">Market mood &amp; themes</h3>
-          <p class="body-m onvar">Fear &amp; greed and Solana network fees, with 12 themes and English/Spanish.</p>
+          <h3 class="title-m" data-i18n="card6.h">Market mood &amp; themes</h3>
+          <p class="body-m onvar" data-i18n="card6.p">Fear &amp; greed and Solana network fees, with 12 themes and English/Spanish.</p>
         </div>
       </div>
     </div>
@@ -310,30 +332,30 @@
 
   <section id="screenshots">
     <div class="section-head">
-      <h2 class="headline-m">Screenshots</h2>
-      <p class="body-l onvar">The live dashboard in English.</p>
+      <h2 class="headline-m" data-i18n="shots.h2">Screenshots</h2>
+      <p class="body-l onvar" data-i18n="shots.sub">The live dashboard in English.</p>
     </div>
     <figure class="shot">
-      <img class="zoomable" title="Click to enlarge" src="assets/01-dashboard-en.png" alt="CryptoTracker dashboard with live prices, mini-charts and market mood" width="1280" height="800" loading="lazy">
-      <figcaption class="label-l onvar">Dashboard, tokens, Robinhood cryptos, stocks and market mood</figcaption>
+      <img class="zoomable" title="Click to enlarge" data-i18n-title="screenshot.click_title" data-i18n-alt="screenshot.alt" src="assets/01-dashboard-en.png" alt="CryptoTracker dashboard with live prices, mini-charts and market mood" width="1280" height="800" loading="lazy">
+      <figcaption class="label-l onvar" data-i18n="shots.caption">Dashboard, tokens, Robinhood cryptos, stocks and market mood</figcaption>
     </figure>
   </section>
 
   <section id="privacy">
     <div class="section-head" style="margin-bottom:16px">
-      <h2 class="headline-m">Privacy</h2>
+      <h2 class="headline-m" data-i18n="nav.privacy">Privacy</h2>
     </div>
-    <p class="body-l onvar" style="max-width:44rem">CryptoTracker stores your watchlist, portfolio and alerts only on your device. Wallets are read-only: no private keys are ever requested or stored, and prices come from public APIs queried directly by your browser. Read the full <a href="https://alltabteam.github.io/extensions-privacy/#cryptotracker">privacy policy</a>.</p>
+    <p class="body-l onvar" style="max-width:44rem" data-i18n="privacy.p">CryptoTracker stores your watchlist, portfolio and alerts only on your device. Wallets are read-only: no private keys are ever requested or stored, and prices come from public APIs queried directly by your browser. Read the full <a href="https://alltabteam.github.io/extensions-privacy/#cryptotracker">privacy policy</a>.</p>
   </section>
 
   <section>
     <div class="promo">
-      <h2 class="headline-s">More from AllTab</h2>
-      <p class="body-l">AllTab is the all-in-one tab and session manager for Chrome: organize your tabs, save sessions and restore them whenever you need. Made by the same team.</p>
+      <h2 class="headline-s" data-i18n="promo.h2">More from AllTab</h2>
+      <p class="body-l" data-i18n="promo.p">AllTab is the all-in-one tab and session manager for Chrome: organize your tabs, save sessions and restore them whenever you need. Made by the same team.</p>
       <div class="btn-row">
-        <a class="btn filled" href="https://alltab.pages.dev/">Visit the AllTab website</a>
-        <a class="btn on-tonal-outlined" href="https://chromewebstore.google.com/detail/ipgjkljonmehebcgcbinidmlcioabdog">AllTab on the Chrome Web Store</a>
-        <a class="btn on-tonal-outlined" href="https://alltab.pages.dev/donate.html">♥ Donate to AllTab</a>
+        <a class="btn filled" href="https://alltab.pages.dev/" data-i18n="promo.cta_website">Visit the AllTab website</a>
+        <a class="btn on-tonal-outlined" href="https://chromewebstore.google.com/detail/ipgjkljonmehebcgcbinidmlcioabdog" data-i18n="promo.cta_store">AllTab on the Chrome Web Store</a>
+        <a class="btn on-tonal-outlined" href="https://alltab.pages.dev/donate.html" data-i18n="promo.cta_donate">♥ Donate to AllTab</a>
       </div>
     </div>
   </section>
@@ -346,33 +368,33 @@
       <div>
         <div class="foot-brand">
           <img src="assets/favicon-32.png" alt="" width="36" height="36">
-          <span class="title-m">CryptoTracker</span>
+          <span class="title-m" data-i18n="brand.cryptotracker">CryptoTracker</span>
         </div>
-        <p class="body-m onvar" style="margin:12px 0 0;max-width:20rem">Live prices, alerts and portfolio for Solana tokens, Robinhood cryptos and stocks.</p>
+        <p class="body-m onvar" style="margin:12px 0 0;max-width:20rem" data-i18n="footer.brand_desc">Live prices, alerts and portfolio for Solana tokens, Robinhood cryptos and stocks.</p>
       </div>
       <div class="foot-col">
-        <h3 class="title-m">Explore</h3>
-        <a class="body-m" href="#live">Live prices</a>
-        <a class="body-m" href="#features">Features</a>
-        <a class="body-m" href="#screenshots">Screenshots</a>
+        <h3 class="title-m" data-i18n="footer.explore_h">Explore</h3>
+        <a class="body-m" href="#live" data-i18n="nav.live">Live prices</a>
+        <a class="body-m" href="#features" data-i18n="nav.features">Features</a>
+        <a class="body-m" href="#screenshots" data-i18n="shots.h2">Screenshots</a>
       </div>
       <div class="foot-col">
-        <h3 class="title-m">AllTab</h3>
-        <a class="body-m" href="https://alltab.pages.dev/">AllTab website</a>
-        <a class="body-m" href="https://alltab.pages.dev/donate.html">Donate to AllTab</a>
-        <a class="body-m" href="https://chromewebstore.google.com/detail/ipgjkljonmehebcgcbinidmlcioabdog">AllTab on the Chrome Web Store</a>
-        <a class="body-m" href="https://alltabteam.github.io/alltab-extensions/">AllTab Labs extensions</a>
-        <a class="body-m" href="https://alltabteam.github.io/extensions-privacy/">All extensions</a>
+        <h3 class="title-m" data-i18n="footer.alltab_h">AllTab</h3>
+        <a class="body-m" href="https://alltab.pages.dev/" data-i18n="footer.alltab_website">AllTab website</a>
+        <a class="body-m" href="https://alltab.pages.dev/donate.html" data-i18n="footer.donate">Donate to AllTab</a>
+        <a class="body-m" href="https://chromewebstore.google.com/detail/ipgjkljonmehebcgcbinidmlcioabdog" data-i18n="promo.cta_store">AllTab on the Chrome Web Store</a>
+        <a class="body-m" href="https://alltabteam.github.io/alltab-extensions/" data-i18n="footer.labs_extensions">AllTab Labs extensions</a>
+        <a class="body-m" href="https://alltabteam.github.io/extensions-privacy/" data-i18n="footer.all_extensions">All extensions</a>
       </div>
       <div class="foot-col">
-        <h3 class="title-m">Support</h3>
-        <a class="body-m" href="https://alltab.pages.dev/">Contact AllTab</a>
-        <a class="body-m" href="https://alltabteam.github.io/extensions-privacy/#cryptotracker">Privacy policy</a>
+        <h3 class="title-m" data-i18n="nav.support">Support</h3>
+        <a class="body-m" href="https://alltab.pages.dev/" data-i18n="footer.contact">Contact AllTab</a>
+        <a class="body-m" href="https://alltabteam.github.io/extensions-privacy/#cryptotracker" data-i18n="footer.privacy_policy">Privacy policy</a>
       </div>
     </div>
     <div class="foot-bottom">
-      <span class="body-m onvar">© 2026 AllTab</span>
-      <span class="body-m onvar">Prices from Binance/Coinbase public APIs · No trackers on this page</span>
+      <span class="body-m onvar" data-i18n="footer.copy">© 2026 AllTab</span>
+      <span class="body-m onvar" data-i18n="footer.prices_note">Prices from Binance/Coinbase public APIs · No trackers on this page</span>
     </div>
   </div>
 </footer>
@@ -380,6 +402,7 @@
 <script>
 (function () {
   var fmt = { BTC: 2, ETH: 2, SOL: 2 };
+  function t(k, fb) { return (window.I18N && window.I18N.t) ? window.I18N.t(k) : fb; }
   function money(v, coin) {
     var d = fmt[coin] != null ? fmt[coin] : 2;
     return '$' + Number(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -415,7 +438,7 @@
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (rows) {
         rows.forEach(function (row) { renderRowSym(row.symbol, row.lastPrice, row.priceChangePercent, null); });
-        document.getElementById('liveLabel').textContent = 'Live from Binance · updates every minute';
+        var ll1 = document.getElementById('liveLabel'); ll1.dataset.liveState = 'binance'; ll1.textContent = t('live.label_binance', 'Live from Binance · updates every minute');
         syms.forEach(function (sym) {
           fetch('https://api.binance.com/api/v3/klines?symbol=' + sym + '&interval=1h&limit=24')
             .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
@@ -430,7 +453,7 @@
   }
   function loadCoinbase() {
     var map = { BTCUSDT: 'BTC', ETHUSDT: 'ETH', SOLUSDT: 'SOL' };
-    document.getElementById('liveLabel').textContent = 'Live from Coinbase · updates every minute';
+    var ll2 = document.getElementById('liveLabel'); ll2.dataset.liveState = 'coinbase'; ll2.textContent = t('live.label_coinbase', 'Live from Coinbase · updates every minute');
     return Promise.all(Object.keys(map).map(function (sym) {
       return fetch('https://api.coinbase.com/v2/prices/' + map[sym] + '-USD/spot')
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -440,8 +463,8 @@
   function load() {
     loadBinance().catch(function () {
       loadCoinbase().catch(function () {
-        document.getElementById('liveLabel').textContent = 'Live prices unavailable right now';
-        document.getElementById('liveFoot').textContent = 'The live feed could not be reached from this browser. In the extension, prices come from several public sources with automatic fallbacks.';
+        var ll3 = document.getElementById('liveLabel'); ll3.dataset.liveState = 'unavailable'; ll3.textContent = t('live.label_unavailable', 'Live prices unavailable right now');
+        var lf = document.getElementById('liveFoot'); lf.dataset.liveFootState = 'error'; lf.textContent = t('live.foot_error', 'The live feed could not be reached from this browser. In the extension, prices come from several public sources with automatic fallbacks.');
       });
     });
   }
@@ -453,11 +476,12 @@
 
 <script>
 (function(){
+  function t(k, fb) { return (window.I18N && window.I18N.t) ? window.I18N.t(k) : fb; }
   var lb = document.createElement('div');
   lb.className = 'lb';
   lb.setAttribute('role', 'dialog');
-  lb.setAttribute('aria-label', 'Enlarged screenshot');
-  lb.innerHTML = '<button type="button" class="lb-close" aria-label="Close">&times;</button><img alt="">';
+  lb.setAttribute('aria-label', t('lb.enlarged', 'Enlarged screenshot'));
+  lb.innerHTML = '<button type="button" class="lb-close" aria-label="' + t('lb.close', 'Close') + '">&times;</button><img alt="">';
   document.body.appendChild(lb);
   var lbImg = lb.querySelector('img');
   var lbClose = lb.querySelector('.lb-close');
@@ -480,7 +504,7 @@
   document.querySelectorAll('.zoomable').forEach(function(img){
     img.setAttribute('tabindex', '0');
     img.setAttribute('role', 'button');
-    img.setAttribute('aria-label', (img.alt || 'Screenshot') + ' Click to enlarge.');
+    img.setAttribute('aria-label', (img.alt || t('shots.h2', 'Screenshot')) + ' ' + t('lb.click_sentence', 'Click to enlarge.'));
     img.addEventListener('click', function(){ openLb(img.dataset.full || img.src, img.alt); });
     img.addEventListener('keydown', function(e){
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(img.dataset.full || img.src, img.alt); }
@@ -488,5 +512,6 @@
   });
 })();
 </script>
+<script src="i18n.js"></script>
 </body>
 </html>
