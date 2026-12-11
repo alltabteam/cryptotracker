@@ -5,32 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CryptoTracker — Solana, Robinhood &amp; Stocks</title>
 <meta name="description" content="Live prices and mini-charts for Solana tokens, Robinhood cryptos and stocks. Popup, sidebar, alerts and portfolio.">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFF8F2">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#171310">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F8FAFD">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0F1319">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <style>
   :root{
-    --md-primary:#8F5000; --md-on-primary:#FFFFFF;
-    --md-primary-container:#FFDCBE; --md-on-primary-container:#2B1700;
-    --md-secondary-container:#F5E0C8; --md-on-secondary-container:#2A1A05;
-    --md-tertiary-container:#D9E7C6; --md-on-tertiary-container:#17260A;
-    --md-surface:#FFF8F2; --md-surface-container:#F6EDE3; --md-surface-container-high:#EFE3D4;
-    --md-on-surface:#201A15; --md-on-surface-variant:#52443A;
-    --md-outline:#7D766C; --md-outline-variant:#D8CFC4;
+    --md-primary:#0B57D0; --md-on-primary:#FFFFFF;
+    --md-primary-container:#D3E3FD; --md-on-primary-container:#041E49;
+    --md-secondary-container:#E1E7F5; --md-on-secondary-container:#171C26;
+    --md-tertiary-container:#C8EAD9; --md-on-tertiary-container:#07271A;
+    --md-surface:#F8FAFD; --md-surface-container:#EEF2F8; --md-surface-container-high:#E3EAF3;
+    --md-on-surface:#161C26; --md-on-surface-variant:#434E5E;
+    --md-outline:#727A88; --md-outline-variant:#C2C9D4;
     --md-error-container:#FFDAD6; --md-on-error-container:#410002;
     --up:#1B7A35; --down:#C81E3A;
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --md-primary:#FFB961; --md-on-primary:#4A2B00;
-      --md-primary-container:#6B3E00; --md-on-primary-container:#FFDCBE;
-      --md-secondary-container:#574433; --md-on-secondary-container:#F5E0C8;
-      --md-tertiary-container:#3F5226; --md-on-tertiary-container:#D9E7C6;
-      --md-surface:#171310; --md-surface-container:#241E19; --md-surface-container-high:#2F2822;
-      --md-on-surface:#EDE1D8; --md-on-surface-variant:#D8CFC4;
-      --md-outline:#9E9186; --md-outline-variant:#52443A;
+      --md-primary:#A8C7FA; --md-on-primary:#0A305F;
+      --md-primary-container:#234B87; --md-on-primary-container:#D3E3FD;
+      --md-secondary-container:#3D4554; --md-on-secondary-container:#E1E7F5;
+      --md-tertiary-container:#2F5741; --md-on-tertiary-container:#C8EAD9;
+      --md-surface:#0F1319; --md-surface-container:#1A1F27; --md-surface-container-high:#242B36;
+      --md-on-surface:#E2E8F0; --md-on-surface-variant:#C2C9D4;
+      --md-outline:#8B95A5; --md-outline-variant:#434E5E;
       --md-error-container:#8C1D18; --md-on-error-container:#FFDAD6;
       --up:#7BD9A8; --down:#FFB0C1;
     }
@@ -110,20 +110,35 @@
   .card .ico svg{width:22px;height:22px;stroke:var(--md-on-secondary-container);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
   .card h3{margin:2px 0 6px}
   .card p{margin:0}
-  .shot{margin:0;max-width:880px}
+  .shot{margin:0 auto;max-width:880px}
   .shot img{width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--md-outline-variant)}
-  .shot figcaption{margin-top:10px}
-  .promo{background:var(--md-primary-container);color:var(--md-on-primary-container);border-radius:28px;padding:44px 40px}
+  .shot figcaption{margin-top:10px;text-align:center}
+  .promo{background:var(--md-primary-container);color:var(--md-on-primary-container);border-radius:28px;padding:44px 40px;text-align:center}
   @media (max-width:640px){.promo{padding:32px 24px}}
-  .promo .body-l{max-width:38rem;margin:12px 0 0}
-  .promo .btn-row{margin-top:24px}
+  .promo .body-l{max-width:38rem;margin:12px auto 0}
+  .promo .btn-row{margin-top:24px;justify-content:center}
   .promo .filled{background:var(--md-primary);color:var(--md-on-primary)}
   footer{margin-top:96px;background:var(--md-surface-container);border-top:1px solid var(--md-outline-variant)}
   .foot-in{padding:32px 0 40px}
   .foot-links{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
   .foot-links a{color:var(--md-on-surface-variant);text-decoration:none;padding:8px 12px;border-radius:9999px}
   .foot-links a:hover{background:var(--md-surface-container-high)}
-  @media (max-width:640px){ section{padding-top:56px} footer{margin-top:64px} }
+  .icon-btn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:9999px;color:var(--md-on-surface-variant);flex:0 0 auto}
+  .icon-btn:hover{background:var(--md-surface-container-high);color:var(--md-on-surface)}
+  .icon-btn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px}
+  @media (max-width:900px){.foot-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){.foot-grid{grid-template-columns:1fr}}
+  .foot-brand{display:flex;align-items:center;gap:12px}
+  .foot-brand img{width:36px;height:36px;border-radius:10px}
+  .foot-col h3{margin:0 0 10px}
+  .foot-col a{display:block;padding:4px 0;color:var(--md-on-surface-variant);text-decoration:none}
+  .foot-col a:hover{color:var(--md-primary);text-decoration:underline}
+  .foot-bottom{border-top:1px solid var(--md-outline-variant);margin-top:28px;padding-top:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  @media (max-width:640px){
+    section{padding-top:56px} footer{margin-top:64px}
+    .topbar nav a.label-l{display:none}
+  }
 </style>
 </head>
 <body>
@@ -137,6 +152,7 @@
       <a class="label-l" href="#features">Features</a>
       <a class="label-l" href="#privacy">Privacy</a>
       <a class="label-l" href="#support">Support</a>
+      <a class="icon-btn" href="https://github.com/alltabteam/cryptotracker" aria-label="Source repository" title="Source repository"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></a>
     </nav>
   </div>
 </header>
@@ -266,13 +282,37 @@
 
 <footer id="support">
   <div class="wrap foot-in">
-    <div class="foot-links">
-      <a class="label-l" href="https://alltabteam.github.io/extensions-privacy/#cryptotracker">Privacy policy</a>
-      <a class="label-l" href="https://github.com/alltabteam/cryptotracker/issues">Support</a>
-      <a class="label-l" href="https://github.com/alltabteam/cryptotracker">Source repository</a>
-      <a class="label-l" href="https://alltab.pages.dev/">AllTab</a>
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <img src="assets/favicon-32.png" alt="" width="36" height="36">
+          <span class="title-m">CryptoTracker</span>
+        </div>
+        <p class="body-m onvar" style="margin:12px 0 0;max-width:20rem">Live prices, alerts and portfolio for Solana tokens, Robinhood cryptos and stocks.</p>
+      </div>
+      <div class="foot-col">
+        <h3 class="title-m">Explore</h3>
+        <a class="body-m" href="#live">Live prices</a>
+        <a class="body-m" href="#features">Features</a>
+        <a class="body-m" href="#screenshots">Screenshots</a>
+      </div>
+      <div class="foot-col">
+        <h3 class="title-m">AllTab</h3>
+        <a class="body-m" href="https://alltab.pages.dev/">AllTab website</a>
+        <a class="body-m" href="https://chromewebstore.google.com/detail/ipgjkljonmehebcgcbinidmlcioabdog">AllTab on the Chrome Web Store</a>
+        <a class="body-m" href="https://alltabteam.github.io/extensions-privacy/">All extensions</a>
+      </div>
+      <div class="foot-col">
+        <h3 class="title-m">Support</h3>
+        <a class="body-m" href="https://github.com/alltabteam/cryptotracker/issues">Report an issue</a>
+        <a class="body-m" href="https://github.com/alltabteam/cryptotracker">Source repository</a>
+        <a class="body-m" href="https://alltabteam.github.io/extensions-privacy/#cryptotracker">Privacy policy</a>
+      </div>
     </div>
-    <p class="body-m onvar">CryptoTracker by AllTab · Prices shown on this page come from Binance/Coinbase public APIs, fetched directly by your browser. This page loads no trackers.</p>
+    <div class="foot-bottom">
+      <span class="body-m onvar">© 2026 AllTab</span>
+      <span class="body-m onvar">Prices from Binance/Coinbase public APIs · No trackers on this page</span>
+    </div>
   </div>
 </footer>
 
